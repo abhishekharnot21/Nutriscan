@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NutriScan — Dashboard</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="dashboard.html"><span class="brand-mark">N</span><strong>NutriScan</strong></a>
+    <nav>
+      <a class="active" href="dashboard.html">Dashboard</a>
+      <a href="history.html">History</a>
+      <a href="profile.html">Profile</a>
+    </nav>
+    <div class="avatar">NS</div>
+  </header>
+
+  <main class="container">
+    <section class="dashboard-intro">
+      <p class="eyebrow">AI NUTRITION ASSISTANT</p>
+      <h1>Know what's on your<br><span>plate.</span></h1>
+      <p>Upload a food photo and NutriScan identifies the items and estimates calories and nutrition.</p>
+      <small id="todayLabel">Today</small>
+    </section>
+
+    <section class="scan-card card">
+      <h2>Scan your meal</h2>
+      <p>Use a clear photo with the food visible from above or at an angle.</p>
+      <label class="drop-zone" id="dropZone">
+        <input type="file" id="foodImage" accept="image/png,image/jpeg,image/webp" hidden>
+        <div id="uploadContent">
+          <div class="camera-icon">📷</div>
+          <strong>Drop your food image here</strong>
+          <span>or click to browse · JPG, PNG, WEBP up to 10 MB</span>
+        </div>
+        <img id="previewImage" class="preview-image hidden" alt="Selected food preview">
+      </label>
+
+      <div id="scanDetailsPanel" class="scan-details hidden">
+        <div class="scan-details-head">
+          <strong>Tell Groq AI about this meal</strong>
+          <span>These quick details help the AI estimate calories and fat accurately.</span>
+        </div>
+
+        <label class="field-label" for="dishNameInput">Name of the dish <span class="req">*</span></label>
+        <input id="dishNameInput" class="text-input" type="text" maxlength="150" placeholder="e.g. Aloo Paratha, Chicken Biryani, Samosa" required>
+
+        <div class="two-col scan-questions">
+          <div>
+            <span class="field-label">Which meal is this? <span class="req">*</span></span>
+            <div class="pill-options" role="radiogroup" aria-label="Meal type">
+              <label class="pill-option"><input type="radio" name="mealType" value="Breakfast"><span>Breakfast</span></label>
+              <label class="pill-option"><input type="radio" name="mealType" value="Lunch"><span>Lunch</span></label>
+              <label class="pill-option"><input type="radio" name="mealType" value="Dinner"><span>Dinner</span></label>
+              <label class="pill-option"><input type="radio" name="mealType" value="Snack"><span>Snack</span></label>
+            </div>
+          </div>
+
+          <div>
+            <span class="field-label">Is it deep fried? <span class="req">*</span></span>
+            <div class="pill-options" role="radiogroup" aria-label="Deep fried">
+              <label class="pill-option"><input type="radio" name="isDeepFried" value="yes"><span>Yes, deep fried</span></label>
+              <label class="pill-option"><input type="radio" name="isDeepFried" value="no"><span>No, not deep fried</span></label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="scan-actions">
+        <button class="primary-btn" id="analyzeBtn" type="button">✦ Analyze Food</button>
+        <label class="secondary-btn" for="foodImage">Choose Image</label>
+      </div>
+      <p class="demo-note">Photos and meal details are analyzed by Groq Vision AI and saved to your local SQLite database.</p>
+    </section>
+
+    <section class="card">
+      <div class="section-head"><div><h2>Today's food</h2><p>Recently analyzed meals</p></div><a href="history.html">View all</a></div>
+      <div class="food-list" id="todayFoodList"></div>
+    </section>
+
+    <section class="card goal-card">
+      <div class="section-head"><h2>Daily calorie goal</h2><a href="profile.html">Edit goal</a></div>
+      <div class="goal-layout">
+        <div class="donut"><div><strong id="consumedKcal">0</strong><span id="goalKcal">of 2,000 kcal</span></div></div>
+        <div class="goal-stats"><div><span>Consumed</span><b id="goalPercent">0%</b></div><div class="progress"><span id="goalBar" style="width:0%"></span></div><div class="remaining"><span>Remaining</span><b id="remainingKcal">0 kcal</b></div></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-head"><div><h2>Nutrition today</h2><p>Your estimated daily intake</p></div><a href="history.html">Details</a></div>
+      <div class="nutrition-grid">
+        <div><span>Protein</span><strong><span id="proteinToday">0</span><small>g</small></strong></div>
+        <div><span>Carbs</span><strong><span id="carbsToday">0</span><small>g</small></strong></div>
+        <div><span>Fat</span><strong><span id="fatToday">0</span><small>g</small></strong></div>
+        <div><span>Fiber</span><strong><span id="fiberToday">0</span><small>g</small></strong></div>
+      </div>
+    </section>
+
+    <section class="stats-grid">
+      <div class="stat card"><span>Calories</span><strong><span id="statCalories">0</span><small>kcal</small></strong></div>
+      <div class="stat card"><span>Protein</span><strong><span id="statProtein">0</span><small>g</small></strong></div>
+      <div class="stat card"><span>Carbohydrates</span><strong><span id="statCarbs">0</span><small>g</small></strong></div>
+      <div class="stat card"><span>Fat</span><strong><span id="statFat">0</span><small>g</small></strong></div>
+    </section>
+
+    <section class="card weekly-card">
+      <div class="section-head"><div><h2>Weekly calories</h2><p>Average daily intake</p></div><span>Last 7 days</span></div>
+      <div class="bar-chart" id="weeklyChart"></div>
+    </section>
+  </main>
+  <div id="analyzeOverlay" class="analyze-overlay hidden" role="status" aria-live="polite" aria-busy="true">
+    <div class="analyze-modal">
+      <div class="ai-orb-wrap" aria-hidden="true">
+        <div class="ai-orb-ring"></div>
+        <div class="ai-orb-ring inner"></div>
+        <div class="ai-orb-core">✦</div>
+      </div>
+      <div class="eq-bars" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <h3>Processing your meal</h3>
+      <p id="analyzeStepText" class="analyze-step">Uploading food photo &amp; meal context…</p>
+      <div class="rainbow-bar" aria-hidden="true"><span class="rainbow-fill"></span></div>
+      <div class="analyze-chips">
+        <span class="chip green" id="loaderDishChip">Dish</span>
+        <span class="chip cyan" id="loaderMealChip">Meal</span>
+        <span class="chip pink" id="loaderFriedChip">Prep</span>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

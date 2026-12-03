@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NutriScan — Profile</title><link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="site-header"><a class="brand" href="dashboard.html"><span class="brand-mark">N</span><strong>NutriScan</strong></a><nav><a href="dashboard.html">Dashboard</a><a href="history.html">History</a><a class="active" href="profile.html">Profile</a></nav><div class="avatar">NS</div></header>
+<main class="container">
+  <section class="page-title"><p class="eyebrow">YOUR PROFILE</p><h1>Personalize your goal.</h1><p>These details are used to estimate your daily calorie target.</p></section>
+  <section class="card form-card">
+    <div class="profile-header"><div class="large-avatar">NS</div><div><h2 id="profileDisplayName">Your profile</h2><p id="profileDisplayEmail"></p></div></div>
+    <form id="profileForm" class="profile-form">
+      <div class="two-col"><div><label>Full name</label><input id="profileName" required></div><div><label>Age</label><input id="profileAge" type="number" min="12" max="100" required></div></div>
+      <div class="two-col"><div><label>Height (cm)</label><input id="profileHeight" type="number" min="100" max="250" required></div><div><label>Weight (kg)</label><input id="profileWeight" type="number" min="30" max="250" required></div></div>
+      <label>Activity level</label>
+      <select id="profileActivity">
+        <option>Sedentary</option>
+        <option selected>Lightly active</option>
+        <option>Moderately active</option>
+        <option>Very active</option>
+      </select>
+      <label>Goal</label>
+      <div class="goal-options">
+        <label><input type="radio" name="goal" value="Maintain weight" checked> Maintain weight</label>
+        <label><input type="radio" name="goal" value="Lose weight"> Lose weight</label>
+        <label><input type="radio" name="goal" value="Gain weight"> Gain weight</label>
+      </div>
+      <div class="target-box"><span>Estimated daily target</span><strong id="calorieTarget">2,000 kcal</strong><small>Calculated with the Mifflin-St Jeor formula from your profile.</small></div>
+      <button class="primary-btn" type="submit">Save changes</button>
+    </form>
+  </section>
+</main>
+<div class="toast" id="toast"></div>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

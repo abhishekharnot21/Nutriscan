@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+venv/
+.venv/
+__pycache__/
+*.db
+*.sqlite3
+uploads/
+node_modules/
+.env.example

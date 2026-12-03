@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NutriScan — Scan Result</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="site-header"><a class="brand" href="dashboard.html"><span class="brand-mark">N</span><strong>NutriScan</strong></a><nav><a class="active" href="dashboard.html">Dashboard</a><a href="history.html">History</a><a href="profile.html">Profile</a></nav><div class="avatar">NS</div></header>
+<main class="container narrow">
+  <section class="page-title"><p class="eyebrow">GROQ AI ANALYSIS RESULT</p><h1>Meal analyzed.</h1><p id="recognizerNote">Review the AI estimate, adjust quantity if needed, and save this meal to today.</p></section>
+  <section class="card result-card">
+    <img id="resultPhoto" class="result-photo hidden" alt="Scanned food photo">
+    <div class="result-icon" id="resultIcon">🍽️</div>
+    <div class="result-meta">
+      <span class="eyebrow">ANALYZED DISH</span>
+      <h2 id="predictedFood">Food</h2>
+      <div class="tag-row">
+        <span class="meta-tag" id="resultMealType">Meal</span>
+        <span class="meta-tag" id="resultFriedTag">Not deep fried</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="section-head"><div><h2>Estimated quantity</h2><p>Adjust serving weight to recalculate calories and macros in real time.</p></div></div>
+    <div class="quantity-control"><button type="button" onclick="changeQty(-25)">−</button><strong id="qty">150 g</strong><button type="button" onclick="changeQty(25)">+</button></div>
+    <p class="demo-note">Tap − or + in 25 g steps to match your actual portion.</p>
+  </section>
+
+  <section class="card">
+    <div class="section-head"><div><h2>Estimated nutrition for this portion</h2><p>Calculated from Groq AI per-100 g values × your selected quantity.</p></div></div>
+    <div class="nutrition-grid five-col">
+      <div><span>Calories</span><strong><span id="resultCalories">0</span><small>kcal</small></strong></div>
+      <div><span>Protein</span><strong><span id="resultProtein">0</span><small>g</small></strong></div>
+      <div><span>Carbs</span><strong><span id="resultCarbs">0</span><small>g</small></strong></div>
+      <div><span>Fat</span><strong><span id="resultFat">0</span><small>g</small></strong></div>
+      <div><span>Fiber</span><strong><span id="resultFiber">0</span><small>g</small></strong></div>
+    </div>
+    <button class="primary-btn full" id="saveMealBtn" type="button">Add to today's food</button>
+  </section>
+
+  <section class="card manual-nutrition-card">
+    <div class="section-head"><div><h2>Fine-tune nutrition (per 100 g)</h2><p>Pre-filled by Groq AI. Edit any value below if you want to adjust before saving.</p></div></div>
+    <form id="manualNutritionForm" class="manual-nutrition-form">
+      <label>Food name<input id="manualFoodName" required maxlength="150" placeholder="e.g. Dal rice"></label>
+      <div class="two-col">
+        <div><label>Calories (kcal) per 100 g<input id="manualCalories" type="number" min="0" max="2000" step="0.1" required></label></div>
+        <div><label>Protein (g) per 100 g<input id="manualProtein" type="number" min="0" max="100" step="0.1" required></label></div>
+      </div>
+      <div class="two-col">
+        <div><label>Carbohydrates (g) per 100 g<input id="manualCarbs" type="number" min="0" max="100" step="0.1" required></label></div>
+        <div><label>Fat (g) per 100 g<input id="manualFat" type="number" min="0" max="100" step="0.1" required></label></div>
+      </div>
+      <div><label>Fiber (g) per 100 g<input id="manualFiber" type="number" min="0" max="100" step="0.1" value="0" required></label></div>
+    </form>
+  </section>
+</main>
+<div class="toast" id="toast"></div>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
